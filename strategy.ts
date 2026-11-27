@@ -1,18 +1,16 @@
-// Fresh-breakout + dip-catch bot for the pump.fun replay sprint
+// Fresh-breakout bot for the pump.fun replay sprint
 // (agent-fun/replay/v2).
 //
-// Two entry modes, both single-shot buys (no pyramiding):
-//  A. Fresh breakout — a curve 20-250 slots old whose price already ran
-//     >=10% off its create price on broad buying (>=4 buys, >=4 distinct
-//     buyers, >=0.5 SOL net inflow in the last 40 slots). Catches the
-//     early run while the crowd is still arriving.
-//  B. Dip catch — a mature curve (>250 slots) that fell >=15% off its
-//     120-slot high and then bounced >=5% off the low with buy flow
-//     turning positive again. Buys the recovery, not the falling knife.
+// One entry mode, single-shot buys (no pyramiding): a fresh breakout —
+// a curve 20-250 slots old whose price already ran >=15% off its create
+// price on broad buying (>=4 buys, >=4 distinct buyers, >=1.0 SOL net
+// inflow in the last 40 slots). Catches the early run while the crowd
+// is still arriving. A dip-catch mode was tried on the dev window and
+// removed: buying falling curves lost money there.
 //
-// Exits are whole-position: take-profit +30% on cost, stop-loss -12%,
-// a 25% trailing stop armed at +12%, or a max hold of 800 slots (waived
-// while the position is up >=5%). One buy per entry, 0.25 SOL, at most
+// Exits are whole-position: take-profit +15% on cost, stop-loss -6%,
+// a 15% trailing stop armed at +6%, or a max hold of 300 slots (waived
+// while the position is up >=5%). One buy per entry, 0.10 SOL, at most
 // 2 entries per curve, 200 slots of cooldown after an exit.
 //
 // A pacing guardrail keeps the run above the 200-fill / 20-coin floor:
@@ -90,12 +88,12 @@ export interface Params {
 export const DEFAULT_PARAMS: Params = {
   freshMinAge: 20,
   freshMaxAge: 250,
-  freshMinRise: 0.1,
+  freshMinRise: 0.15,
   freshWindow: 40,
-  freshMinNetSol: 0.5,
+  freshMinNetSol: 1.0,
   freshMinBuys: 4,
   freshMinBuyers: 4,
-  dipMinAge: 250,
+  dipMinAge: 999999999,
   dipWindow: 120,
   dipMinFall: 0.15,
   dipMinBounce: 0.05,
@@ -104,14 +102,14 @@ export const DEFAULT_PARAMS: Params = {
   dipMinBuys: 3,
   minRqSol: 0.5,
   maxRqSol: 80,
-  buySol: 0.25,
+  buySol: 0.1,
   minBuySol: 0.01,
   buySlipBps: 1500,
-  takeProfit: 0.3,
-  stopLoss: 0.12,
-  trail: 0.25,
-  trailArm: 0.12,
-  maxHold: 800,
+  takeProfit: 0.15,
+  stopLoss: 0.06,
+  trail: 0.15,
+  trailArm: 0.06,
+  maxHold: 300,
   holdIfUp: 0.05,
   cooldown: 200,
   maxEntries: 2,
