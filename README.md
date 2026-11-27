@@ -33,9 +33,12 @@ after an exit, at most 5 positions open.
 For reference, the kit's own pilot momentum baseline scores −9.49 SOL
 (−94.9%, win rate 6.5%) on the same dev window — the window is brutal
 for every strategy, and the final window is a different 24h sample
-collected after the deadline, so dev scores do not predict it. The bot
-runs cleanly (replay reproduced, no protocol errors) and clears the
-guardrails comfortably (1062 fills over 447 coins vs the 200/20 floor).
+collected after the deadline, so dev scores do not predict it. Stress
+test (20 rebuilt copies of the dev window): median −1.67 SOL, 10th
+percentile −2.02, 90th −1.11, 20 of 20 copies lost money — consistently
+negative but tightly bounded. The bot runs cleanly (replay reproduced,
+no protocol errors) and clears the guardrails comfortably (1062 fills
+over 447 coins vs the 200/20 floor).
 
 A pacing guardrail keeps the run above the 200-fill / 20-coin floor: when
 fills or coins lag the elapsed block-time pace it opens a tiny 0.01 SOL
